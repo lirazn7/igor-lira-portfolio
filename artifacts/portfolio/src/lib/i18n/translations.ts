@@ -11,6 +11,8 @@ export type TimelineEntry = {
   current?: boolean;
 };
 
+export type ProjectCategory = "pwa" | "ai" | "backend" | "web";
+
 export type ProjectItem = {
   title: string;
   description: string;
@@ -18,12 +20,16 @@ export type ProjectItem = {
   github: string;
   gradient: string;
   live?: string;
+  category: ProjectCategory;
+  featured?: boolean;
+  badge?: string;
 };
 
 export type SkillItem = {
   title: string;
   description: string;
   icon: string;
+  highlights?: string[];
 };
 
 export type Translation = {
@@ -42,15 +48,18 @@ export type Translation = {
     ctaPrimary: string;
     ctaSecondary: string;
     scroll: string;
+    locationLabel: string;
   };
   about: {
     title: string;
+    eyebrow: string;
     description: string;
     technologies: string;
     highlights: { label: string; value: string }[];
   };
   experience: {
     title: string;
+    eyebrow: string;
     subtitle: string;
     work: string;
     education: string;
@@ -62,19 +71,34 @@ export type Translation = {
   };
   projects: {
     title: string;
+    eyebrow: string;
     subtitle: string;
+    filters: {
+      all: string;
+      pwa: string;
+      ai: string;
+      backend: string;
+      web: string;
+    };
+    liveLabel: string;
+    codeLabel: string;
+    featuredLabel: string;
     items: ProjectItem[];
   };
   skills: {
     title: string;
+    eyebrow: string;
     subtitle: string;
     items: SkillItem[];
   };
   contact: {
     title: string;
+    eyebrow: string;
     description: string;
     connect: string;
     emailDirect: string;
+    copyEmail: string;
+    emailCopied: string;
     name: string;
     email: string;
     message: string;
@@ -87,10 +111,14 @@ export type Translation = {
     error: string;
     errorConfig: string;
   };
-  footer: { copyright: string };
+  footer: {
+    copyright: string;
+    backToTop: string;
+  };
   developer: {
     name: string;
     role: string;
+    roleBadges: string[];
     tagline: string;
   };
 };
@@ -99,7 +127,7 @@ export const translations: Record<Locale, Translation> = {
   pt: {
     meta: {
       description:
-        "Portfólio de Igor Lira — Desenvolvedor Backend em Java, Spring e tecnologias web.",
+        "Portfólio de Igor Lira — Desenvolvedor Backend & Full-Stack em Java, Spring, Node.js, PWAs e IA.",
     },
     nav: {
       about: "Sobre",
@@ -107,35 +135,39 @@ export const translations: Record<Locale, Translation> = {
       projects: "Projetos",
       skills: "Habilidades",
       contact: "Contato",
-      contactCta: "Contato",
+      contactCta: "Falar comigo",
     },
     hero: {
       greeting: "Olá, eu sou",
-      available: "Disponível para novos projetos",
-      ctaPrimary: "Ver Projetos",
+      available: "Disponível para novos projetos & oportunidades",
+      ctaPrimary: "Explorar Projetos",
       ctaSecondary: "Entrar em Contato",
-      scroll: "Scroll",
+      scroll: "Rolar para explorar",
+      locationLabel: "São Paulo, SP · Brasil",
     },
     about: {
+      eyebrow: "Quem sou eu",
       title: "Sobre mim",
       description:
-        "Me chamo Igor Nathan Lira, tenho 20 anos e sou de São Paulo - Zona Sul. Concluí o ensino médio no Senac Nações Unidas, integrado ao curso técnico de Multimídia. Atualmente curso Gestão da Tecnologia da Informação no Centro Universitário Senac Santo Amaro e realizo a Carreira Desenvolvedor Backend Java na Alura, onde venho aprimorando meus conhecimentos em Java e aplicando em projetos da formação. Após a graduação, planejo cursar pós-graduação em Engenharia de Software, buscando me aprofundar em Desenvolvimento de Software e DevOps.",
-      technologies: "Tecnologias",
+        "Me chamo Igor Nathan Lira, tenho 20 anos e sou de São Paulo - Zona Sul. Concluí o ensino médio no Senac Nações Unidas integrado ao técnico em Multimídia, curso Gestão da Tecnologia da Informação no Centro Universitário Senac Santo Amaro e realizo a Carreira Desenvolvedor Backend Java na Alura. Atuo com soluções de IA corporativa no Grupo QuintoAndar e construo aplicações ponta a ponta — de APIs e bancos distribuídos a PWAs instaláveis em tempo real. Após a graduação, planejo cursar pós-graduação em Engenharia de Software e DevOps.",
+      technologies: "Stack & Ecossistema em Movimento",
       highlights: [
-        { label: "Repositórios", value: "12+" },
-        { label: "Formação", value: "Alura" },
-        { label: "Graduação", value: "Senac" },
+        { label: "Repositórios", value: "15+" },
+        { label: "Apps & PWAs Live", value: "7+" },
+        { label: "Formação Java", value: "Alura" },
+        { label: "Graduação TI", value: "Senac" },
       ],
     },
     experience: {
-      title: "Experiência",
-      subtitle: "Minha trajetória profissional e formação acadêmica.",
-      work: "Profissional",
-      education: "Formação",
+      eyebrow: "Trajetória",
+      title: "Experiência & Formação",
+      subtitle: "Evolução profissional, adoção de IA em escala e base acadêmica em engenharia e TI.",
+      work: "Experiência Profissional",
+      education: "Formação Acadêmica",
       current: "Atual",
       inProgress: "Em andamento",
       linkedinCta: "Ver perfil no LinkedIn",
-      linkedinFull: "Ver perfil completo no LinkedIn",
+      linkedinFull: "Ver trajetória completa no LinkedIn",
       timeline: [
         {
           type: "work",
@@ -173,7 +205,7 @@ export const translations: Record<Locale, Translation> = {
           organization: "Centro Universitário Senac Santo Amaro",
           period: "Em andamento",
           description:
-            "Graduação em Gestão de TI com foco em desenvolvimento de software, gestão de projetos e infraestrutura tecnológica.",
+            "Graduação em Gestão de TI com foco em desenvolvimento de software, arquitetura de sistemas, gestão de projetos e infraestrutura tecnológica.",
           current: true,
         },
         {
@@ -182,7 +214,7 @@ export const translations: Record<Locale, Translation> = {
           organization: "Alura",
           period: "Em andamento",
           description:
-            "Formação em Java, Spring Framework, APIs REST e boas práticas de desenvolvimento backend.",
+            "Formação intensiva em Java, Spring Framework, APIs REST, modelagem orientada a objetos e boas práticas de engenharia backend.",
           current: true,
         },
         {
@@ -191,161 +223,228 @@ export const translations: Record<Locale, Translation> = {
           organization: "Senac Nações Unidas",
           period: "Concluído",
           description:
-            "Formação técnica em multimídia integrada ao ensino médio, com foco em comunicação visual, ferramentas digitais e produção criativa.",
+            "Formação técnica em multimídia integrada ao ensino médio, unindo comunicação visual, design de interfaces e produção criativa.",
           current: false,
         },
       ],
     },
     projects: {
-      title: "Projetos",
-      subtitle: "Uma seleção dos trabalhos que desenvolvi — do conceito ao deploy.",
+      eyebrow: "Portfólio Selecionado",
+      title: "Projetos em Destaque",
+      subtitle: "Aplicações reais construídas do zero ao deploy em nuvem — PWAs, IA, Backend e Web.",
+      filters: {
+        all: "Todos",
+        pwa: "PWAs & Tempo Real",
+        ai: "IA & Full-Stack",
+        backend: "Java & Backend",
+        web: "Web & UI",
+      },
+      liveLabel: "Abrir App",
+      codeLabel: "Código",
+      featuredLabel: "Destaque",
       items: [
+        {
+          title: "AprendeJunto — Microtutoria & Rede de Estudos (PWA)",
+          description:
+            "Plataforma EdTech PWA instalável de aprendizagem colaborativa peer-to-peer. Conta com salas de estudo ao vivo de 15 minutos via WebSockets (Socket.IO), economia gamificada de moedas com transações ACID no Turso Cloud (LibSQL), Rede de Estudos para buscar e seguir alunos/tutores, chat direto 1:1 em tempo real e cache offline via Service Worker.",
+          tags: ["Node.js", "Express", "Socket.IO", "Turso (SQLite)", "PWA", "WebSockets"],
+          github: "https://github.com/lirazn7/app-aprende-junto",
+          live: "https://aprende-junto.onrender.com",
+          gradient: "from-indigo-600/90 via-blue-700/85 to-slate-950/95",
+          category: "pwa",
+          featured: true,
+          badge: "PWA · Tempo Real",
+        },
+        {
+          title: "DressCode — Rede Social Fashion & AI Stylist (PWA)",
+          description:
+            "Rede social de moda instalável construída com Expo e React Native Web. Reúne vitrine interativa de looks, closet digital pessoal, assistente Personal Stylist com IA, autenticação híbrida por @username, e-mail ou Google OAuth, busca de perfis, configurações avançadas de conta e compressão client-side de fotos via Canvas integrada ao Cloud Firestore.",
+          tags: ["React Native Web", "Expo PWA", "Firebase Auth", "Cloud Firestore", "AI Stylist"],
+          github: "https://github.com/lirazn7/dresscode-pwa",
+          live: "https://dresscode-pwa.onrender.com",
+          gradient: "from-fuchsia-600/85 via-violet-800/85 to-zinc-950/95",
+          category: "pwa",
+          featured: true,
+          badge: "PWA Social + IA",
+        },
         {
           title: "Assistente Financeiro IA",
           description:
-            "Aplicação mobile-first para gestão automatizada de gastos. Utiliza Visão Computacional (Llama 4 Vision) para ler notas fiscais, extraindo valores e categorizando despesas. Conta com dashboard analítico de gráficos, banco de dados assíncrono e sistema de segurança de acesso privado.",
+            "Aplicação mobile-first para gestão automatizada de gastos. Utiliza Visão Computacional (Llama 4 Vision via Groq) para ler notas fiscais, extraindo valores e categorizando despesas automaticamente, com dashboard analítico de gráficos, banco assíncrono no Supabase e autenticação privada.",
           tags: ["Next.js", "Tailwind CSS", "Supabase", "Groq AI", "Chart.js"],
           github: "https://github.com/lirazn7/app-financas",
           gradient: "from-emerald-500/80 to-green-900/80",
           live: "https://app-financas-opal-psi.vercel.app",
+          category: "ai",
+          featured: true,
+          badge: "Visão Computacional",
+        },
+        {
+          title: "Prompt Architect",
+          description:
+            "Ferramenta web de IA que transforma descrições em linguagem natural em prompts estruturados de alta precisão. O usuário descreve o objetivo e a IA (Groq) arquiteta o prompt ideal, com suporte multilíngue (PT, EN, ES) e integração serverless.",
+          tags: ["JavaScript", "HTML", "CSS", "Groq AI", "REST API"],
+          github: "https://github.com/lirazn7/projeto-shiva",
+          live: "https://projeto-shiva.vercel.app",
+          gradient: "from-violet-500/80 to-indigo-900/80",
+          category: "ai",
+          badge: "IA Generativa",
         },
         {
           title: "Sistema de Lanchonete",
           description:
-            "Sistema completo para gestão de lanchonete desenvolvido em Java, com lógica de negócio e estrutura orientada a objetos.",
+            "Sistema completo para gestão de pedidos e cardápio de lanchonete desenvolvido em Java, aplicando regras de negócio sólidas, encapsulamento e arquitetura orientada a objetos.",
           tags: ["Java", "POO", "Lógica de Programação"],
           github: "https://github.com/lirazn7/Sistema-de-Lanchonete",
           gradient: "from-orange-500/80 to-red-900/80",
+          category: "backend",
         },
         {
           title: "Cadastro de Usuário",
           description:
-            "Aplicação de cadastro de usuários em Java, aplicando conceitos de backend e manipulação de dados.",
-          tags: ["Java", "Backend"],
+            "Aplicação de gerenciamento e persistência de usuários em Java, exercitando validações de domínio, manipulação estruturada de dados e fundamentos de backend.",
+          tags: ["Java", "Backend", "POO"],
           github: "https://github.com/lirazn7/cadastro-usuario",
           gradient: "from-violet-500/80 to-purple-900/80",
+          category: "backend",
         },
         {
-          title: "DressCode",
+          title: "Repositório de Aprendizagem Java",
           description:
-            "Projeto web em JavaScript com foco em interface e experiência do usuário.",
-          tags: ["JavaScript", "Web"],
-          github: "https://github.com/lirazn7/DressCode---Atualizado",
-          gradient: "from-blue-500/80 to-cyan-900/80",
-        },
-        {
-          title: "Repositório de Aprendizagem",
-          description:
-            "Repositório com exercícios de Lógica de Programação e POO em Java para consolidar aprendizados.",
+            "Coleção estruturada de algoritmos, estruturas de dados e exercícios de Programação Orientada a Objetos em Java desenvolvidos ao longo da formação backend.",
           tags: ["Java", "POO", "Algoritmos"],
           github: "https://github.com/lirazn7/Repositorio-de-Aprendizagem",
           gradient: "from-emerald-500/80 to-teal-900/80",
-        },
-        {
-          title: "Igor's Store",
-          description:
-            "Site de loja virtual com layout e estilização em CSS, demonstrando habilidades em front-end.",
-          tags: ["HTML", "CSS", "Web Design"],
-          github: "https://github.com/lirazn7/Site-de-Loja-Igor-s-Store",
-          gradient: "from-pink-500/80 to-rose-900/80",
-        },
-        {
-          title: "DressCode - Landing Page",
-          description: "Landing page desenvolvida para a marca de moda DressCode. Possui uma interface completa com vitrine virtual, feed de produtos, perfil de usuário e telas de login, construída inteiramente com HTML5 e CSS3 puros focando em design responsivo.",
-          tags: ["HTML5", "CSS3", "Web Design", "UI/UX"],
-          github: "https://github.com/lirazn7/LandingPage-DressCode",
-          live: "https://landing-page-dress-code.vercel.app/",
-          gradient: "from-pink-500/80 to-rose-900/80",
-        },
-        {
-          title: "Prompt Architect",
-          description: "Ferramenta web de IA que transforma uma descrição em linguagem natural em um prompt estruturado e otimizado. O usuário descreve o que precisa, a IA (Groq) monta o prompt perfeito. Suporte multilíngue (PT, EN, ES) com integração backend via API.",
-          tags: ["JavaScript", "HTML", "CSS", "Groq AI"],
-          github: "https://github.com/lirazn7/projeto-shiva",
-          live: "https://projeto-shiva.vercel.app",
-          gradient: "from-violet-500/80 to-indigo-900/80",
-        },
-        {
-          title: "Lira Burger",
-          description: "Site fictício de hamburgueria com cardápio interativo, design moderno e animações. Desenvolvido com HTML, CSS e Tailwind CSS, explorando layout responsivo e experiência do usuário. ⚠️ Lembrando: é um projeto fictício, não me encham de mensagens com pedidos que não serão entregues!! hahaha",
-          tags: ["HTML", "CSS", "Tailwind CSS", "JavaScript"],
-          github: "https://github.com/lirazn7/projeto-ficticio-hamburgueria",
-          live: "https://lira-burger.netlify.app/",
-          gradient: "from-yellow-500/80 to-amber-900/80",
+          category: "backend",
         },
         {
           title: "Beach House Juquehy",
-          description: "Aplicação web para exibição de uma casa de aluguel de temporada na praia de Juquehy. Apresenta comodidades, galeria de fotos e informações sobre a casa, desenvolvida com TypeScript e React.",
+          description:
+            "Aplicação web moderna para apresentação de uma casa de temporada na praia de Juquehy, com galeria interativa, comodidades e layout responsivo desenvolvido com TypeScript e React.",
           tags: ["TypeScript", "React", "Vite", "Tailwind CSS"],
           github: "https://github.com/lirazn7/Beach-House-Display",
           live: "https://beach-house-display-casa-juquehy.vercel.app/",
           gradient: "from-sky-400/80 to-cyan-900/80",
+          category: "web",
+        },
+        {
+          title: "DressCode — App Mobile & Protótipo",
+          description:
+            "Base mobile do ecossistema DressCode voltada à experiência nativa de navegação de moda, componentização e fluxos sociais.",
+          tags: ["React Native", "JavaScript", "Mobile UI"],
+          github: "https://github.com/lirazn7/DressCode---Atualizado",
+          gradient: "from-blue-500/80 to-cyan-900/80",
+          category: "web",
+        },
+        {
+          title: "DressCode — Landing Page",
+          description:
+            "Landing page institucional para a marca DressCode com vitrine virtual, feed conceitual e telas de apresentação construídas em HTML5 e CSS3 responsivos.",
+          tags: ["HTML5", "CSS3", "Web Design", "UI/UX"],
+          github: "https://github.com/lirazn7/LandingPage-DressCode",
+          live: "https://landing-page-dress-code.vercel.app/",
+          gradient: "from-pink-500/80 to-rose-900/80",
+          category: "web",
+        },
+        {
+          title: "Igor's Store",
+          description:
+            "Vitrine de e-commerce tecnológico com showcase interativo de produtos, transições visuais e layout escuro refinado em HTML e CSS.",
+          tags: ["HTML", "CSS", "Web Design"],
+          github: "https://github.com/lirazn7/Site-de-Loja-Igor-s-Store",
+          gradient: "from-rose-500/80 to-red-950/80",
+          category: "web",
+        },
+        {
+          title: "Lira Burger",
+          description:
+            "Experiência web gastronômica fictícia com cardápio interativo, animações fluidas e carrinho dinâmico construída com HTML, Tailwind CSS e JavaScript.",
+          tags: ["HTML", "Tailwind CSS", "JavaScript"],
+          github: "https://github.com/lirazn7/projeto-ficticio-hamburgueria",
+          live: "https://lira-burger.netlify.app/",
+          gradient: "from-yellow-500/80 to-amber-900/80",
+          category: "web",
         },
       ],
     },
     skills: {
-      title: "Habilidades",
-      subtitle: "Áreas de especialização e domínio técnico.",
+      eyebrow: "Competências",
+      title: "Domínio Técnico",
+      subtitle: "Arquitetura backend sólida combinada com interfaces reativas, PWAs e integração de IA.",
       items: [
         {
-          title: "Backend Java",
+          title: "Backend & APIs",
           description:
-            "APIs e sistemas com Java, Spring e boas práticas de arquitetura backend.",
+            "Desenvolvimento de sistemas e APIs RESTful com Java, Spring, Node.js/Express e comunicação bidirecional em tempo real via Socket.IO.",
           icon: "Server",
+          highlights: ["Java & Spring", "Node.js & Express", "WebSockets"],
         },
         {
-          title: "Front-end Web",
+          title: "PWAs & Multiplataforma",
           description:
-            "Interfaces com HTML, CSS e JavaScript para projetos web e acadêmicos.",
-          icon: "Monitor",
-        },
-        {
-          title: "Mobile",
-          description:
-            "Desenvolvimento com React Native para aplicações multiplataforma.",
+            "Aplicações progressivas instaláveis (offline-first, Service Workers) e apps com React, TypeScript, Expo e React Native Web.",
           icon: "Smartphone",
+          highlights: ["React & Next.js", "Expo / RN Web", "Service Workers"],
         },
         {
-          title: "Cloud & Dados",
+          title: "Dados & Cloud",
           description:
-            "Experiência com AWS, Supabase, Firebase, Python e versionamento com Git.",
-          icon: "Cloud",
+            "Modelagem relacional e NoSQL com Turso (LibSQL/SQLite), Supabase, Cloud Firestore, Firebase Auth, AWS e deploys contínuos.",
+          icon: "Database",
+          highlights: ["Turso & SQL", "Firebase & Supabase", "AWS & CI/CD"],
+        },
+        {
+          title: "IA Aplicada & Automação",
+          description:
+            "Integração de LLMs e Visão Computacional (Groq, Gemini, Claude), engenharia de prompts, automação de fluxos e dashboards executivos.",
+          icon: "Sparkles",
+          highlights: ["LLMs & Vision", "AI Adoption", "Python & Git"],
         },
       ],
     },
     contact: {
-      title: "Vamos trabalhar juntos?",
+      eyebrow: "Contato",
+      title: "Vamos construir algo juntos?",
       description:
-        "Estou aberto a novas oportunidades, estágios e projetos na área de backend. Envie uma mensagem ou acesse meu GitHub!",
-      connect: "Conecte-se comigo",
-      emailDirect: "Ou envie um email direto para",
+        "Estou aberto a novas oportunidades, estágios e projetos desafiadores em Backend, Full-Stack e IA. Envie uma mensagem ou conecte-se pelas redes!",
+      connect: "Redes & canais diretos",
+      emailDirect: "Ou envie um e-mail direto para",
+      copyEmail: "Copiar e-mail",
+      emailCopied: "Copiado!",
       name: "Nome",
       email: "Email",
       message: "Mensagem",
-      namePlaceholder: "Seu nome",
+      namePlaceholder: "Seu nome completo",
       emailPlaceholder: "seu@email.com",
-      messagePlaceholder: "Conte sobre o seu projeto...",
+      messagePlaceholder: "Conte sobre a oportunidade, ideia ou projeto...",
       submit: "Enviar Mensagem",
       submitting: "Enviando...",
       success: "Mensagem enviada com sucesso! Responderei em breve.",
       error: "Não foi possível enviar. Tente novamente ou use o email direto.",
-      errorConfig: "Formulário temporariamente indisponível. Use o email direto abaixo.",
+      errorConfig: "Formulário temporariamente indisponível. Use o email direto ao lado.",
     },
     footer: {
-      copyright: "© 2026 Igor Lira. Feito com Vite e GSAP.",
+      copyright: "© 2026 Igor Lira · Construído com React, Tailwind v4, GSAP & Framer Motion.",
+      backToTop: "Voltar ao topo",
     },
     developer: {
       name: "Igor Lira",
-      role: "Desenvolvedor Backend",
+      role: "Desenvolvedor Backend & Full-Stack",
+      roleBadges: [
+        "Backend Java & Spring",
+        "PWAs & WebSockets em Tempo Real",
+        "Soluções & Integrações com IA",
+        "Node.js, Cloud & Bancos Distribuídos",
+      ],
       tagline:
-        "Construo soluções robustas em Java e Spring, aplicando boas práticas de backend e lógica de programação em projetos acadêmicos e pessoais.",
+        "Construo soluções robustas em Java, Spring e Node.js — conectando arquiteturas backend confiáveis, PWAs instaláveis em tempo real e experiências inteligentes com IA.",
     },
   },
 
   en: {
     meta: {
       description:
-        "Igor Lira's portfolio — Backend Developer specializing in Java, Spring, and web technologies.",
+        "Igor Lira's portfolio — Backend & Full-Stack Developer working with Java, Spring, Node.js, PWAs, and AI solutions.",
     },
     nav: {
       about: "About",
@@ -353,35 +452,39 @@ export const translations: Record<Locale, Translation> = {
       projects: "Projects",
       skills: "Skills",
       contact: "Contact",
-      contactCta: "Contact",
+      contactCta: "Let's talk",
     },
     hero: {
       greeting: "Hi, I'm",
-      available: "Available for new projects",
-      ctaPrimary: "View Projects",
+      available: "Available for new projects & opportunities",
+      ctaPrimary: "Explore Projects",
       ctaSecondary: "Get in Touch",
-      scroll: "Scroll",
+      scroll: "Scroll to explore",
+      locationLabel: "São Paulo, Brazil",
     },
     about: {
+      eyebrow: "Who I am",
       title: "About me",
       description:
-        "My name is Igor Nathan Lira, I'm 20 years old and from São Paulo's South Zone. I completed high school at Senac Nações Unidas, integrated with a Multimedia technical course. I'm currently studying Information Technology Management at Centro Universitário Senac Santo Amaro and pursuing the Java Backend Developer career path at Alura, where I've been strengthening my Java skills through hands-on projects. After graduation, I plan to pursue a postgraduate degree in Software Engineering, focusing on Software Development and DevOps.",
-      technologies: "Technologies",
+        "My name is Igor Nathan Lira, I'm 20 years old and based in São Paulo's South Zone. I completed high school integrated with a Multimedia technical degree at Senac Nações Unidas, and I'm currently pursuing a degree in IT Management at Centro Universitário Senac Santo Amaro alongside the Java Backend Developer track at Alura. I work on Enterprise AI Solutions at Grupo QuintoAndar and build end-to-end software — from resilient APIs and cloud databases to real-time installable PWAs. Next, I plan to pursue a postgraduate degree in Software Engineering and DevOps.",
+      technologies: "Tech Stack & Ecosystem",
       highlights: [
-        { label: "Repositories", value: "12+" },
-        { label: "Training", value: "Alura" },
-        { label: "Degree", value: "Senac" },
+        { label: "Repositories", value: "15+" },
+        { label: "Live Apps & PWAs", value: "7+" },
+        { label: "Java Track", value: "Alura" },
+        { label: "IT Degree", value: "Senac" },
       ],
     },
     experience: {
-      title: "Experience",
-      subtitle: "My professional journey and academic background.",
-      work: "Professional",
+      eyebrow: "Journey",
+      title: "Experience & Education",
+      subtitle: "Professional growth, enterprise AI adoption, and academic foundation in software and IT.",
+      work: "Work Experience",
       education: "Education",
       current: "Current",
       inProgress: "In progress",
       linkedinCta: "View LinkedIn profile",
-      linkedinFull: "View full LinkedIn profile",
+      linkedinFull: "View full journey on LinkedIn",
       timeline: [
         {
           type: "work",
@@ -419,7 +522,7 @@ export const translations: Record<Locale, Translation> = {
           organization: "Centro Universitário Senac Santo Amaro",
           period: "In progress",
           description:
-            "Bachelor's degree in IT Management focused on software development, project management, and technology infrastructure.",
+            "Undergraduate degree in IT Management focused on software development, systems architecture, project management, and technology infrastructure.",
           current: true,
         },
         {
@@ -428,7 +531,7 @@ export const translations: Record<Locale, Translation> = {
           organization: "Alura",
           period: "In progress",
           description:
-            "Training in Java, Spring Framework, REST APIs, and backend development best practices.",
+            "Intensive training in Java, Spring Framework, REST APIs, object-oriented design, and backend engineering best practices.",
           current: true,
         },
         {
@@ -437,161 +540,228 @@ export const translations: Record<Locale, Translation> = {
           organization: "Senac Nações Unidas",
           period: "Completed",
           description:
-            "Technical multimedia training integrated with high school, focused on visual communication, digital tools, and creative production.",
+            "Technical multimedia degree integrated with high school, combining visual communication, UI design, and creative production.",
           current: false,
         },
       ],
     },
     projects: {
-      title: "Projects",
-      subtitle: "A selection of work I've built — from concept to deployment.",
+      eyebrow: "Selected Work",
+      title: "Featured Projects",
+      subtitle: "Real-world applications built from concept to cloud deployment — PWAs, AI, Backend, and Web.",
+      filters: {
+        all: "All",
+        pwa: "PWAs & Real-Time",
+        ai: "AI & Full-Stack",
+        backend: "Java & Backend",
+        web: "Web & UI",
+      },
+      liveLabel: "Live App",
+      codeLabel: "Source",
+      featuredLabel: "Featured",
       items: [
+        {
+          title: "AprendeJunto — Peer Microtutoring & Study Network (PWA)",
+          description:
+            "Installable EdTech PWA for peer-to-peer collaborative learning. Features live 15-minute study rooms over WebSockets (Socket.IO), an ACID virtual coin economy powered by Turso Cloud (distributed LibSQL/SQLite), a Study Network to search and follow students/tutors, 1-on-1 real-time direct messaging, and offline Service Worker caching.",
+          tags: ["Node.js", "Express", "Socket.IO", "Turso (SQLite)", "PWA", "WebSockets"],
+          github: "https://github.com/lirazn7/app-aprende-junto",
+          live: "https://aprende-junto.onrender.com",
+          gradient: "from-indigo-600/90 via-blue-700/85 to-slate-950/95",
+          category: "pwa",
+          featured: true,
+          badge: "Real-Time PWA",
+        },
+        {
+          title: "DressCode — Fashion Social Network & AI Stylist (PWA)",
+          description:
+            "Installable fashion social network PWA built with Expo and React Native Web. Combines an interactive outfit showcase, digital personal closet, AI Personal Stylist chat, hybrid @username / email / Google OAuth login, profile discovery, account settings, and client-side Canvas image compression backed by Cloud Firestore.",
+          tags: ["React Native Web", "Expo PWA", "Firebase Auth", "Cloud Firestore", "AI Stylist"],
+          github: "https://github.com/lirazn7/dresscode-pwa",
+          live: "https://dresscode-pwa.onrender.com",
+          gradient: "from-fuchsia-600/85 via-violet-800/85 to-zinc-950/95",
+          category: "pwa",
+          featured: true,
+          badge: "Social PWA + AI",
+        },
         {
           title: "AI Finance Assistant",
           description:
-            "Mobile-first application for automated expense management. Uses Computer Vision (Llama 4 Vision) to read receipts, extracting values and categorizing expenses. Features an analytical charts dashboard, async database, and private access security system.",
+            "Mobile-first application for automated expense management. Uses Computer Vision (Llama 4 Vision via Groq) to scan receipts, extract amounts, and categorize spending with an analytical chart dashboard and private Supabase persistence.",
           tags: ["Next.js", "Tailwind CSS", "Supabase", "Groq AI", "Chart.js"],
           github: "https://github.com/lirazn7/app-financas",
           gradient: "from-emerald-500/80 to-green-900/80",
           live: "https://app-financas-opal-psi.vercel.app",
-        },
-        {
-          title: "Snack Bar System",
-          description:
-            "Complete snack bar management system built in Java with business logic and object-oriented structure.",
-          tags: ["Java", "OOP", "Programming Logic"],
-          github: "https://github.com/lirazn7/Sistema-de-Lanchonete",
-          gradient: "from-orange-500/80 to-red-900/80",
-        },
-        {
-          title: "User Registration",
-          description:
-            "Java user registration application applying backend concepts and data handling.",
-          tags: ["Java", "Backend"],
-          github: "https://github.com/lirazn7/cadastro-usuario",
-          gradient: "from-violet-500/80 to-purple-900/80",
-        },
-        {
-          title: "DressCode",
-          description:
-            "JavaScript web project focused on interface and user experience.",
-          tags: ["JavaScript", "Web"],
-          github: "https://github.com/lirazn7/DressCode---Atualizado",
-          gradient: "from-blue-500/80 to-cyan-900/80",
-        },
-        {
-          title: "Learning Repository",
-          description:
-            "Repository with Programming Logic and Java OOP exercises to consolidate learning.",
-          tags: ["Java", "OOP", "Algorithms"],
-          github: "https://github.com/lirazn7/Repositorio-de-Aprendizagem",
-          gradient: "from-emerald-500/80 to-teal-900/80",
-        },
-        {
-          title: "Igor's Store",
-          description:
-            "Online store website with CSS layout and styling, showcasing front-end skills.",
-          tags: ["HTML", "CSS", "Web Design"],
-          github: "https://github.com/lirazn7/Site-de-Loja-Igor-s-Store",
-          gradient: "from-pink-500/80 to-rose-900/80",
-        },
-        {
-          title: "DressCode - Landing Page",
-          description: "Landing page developed for the fashion brand DressCode. It features a complete interface with a virtual storefront, product feed, user profile, and login screens, built entirely with pure HTML5 and CSS3 focusing on responsive design.",
-          tags: ["HTML5", "CSS3", "Web Design", "UI/UX"],
-          github: "https://github.com/lirazn7/LandingPage-DressCode",
-          live: "https://landing-page-dress-code.vercel.app/",
-          gradient: "from-pink-500/80 to-rose-900/80",
+          category: "ai",
+          featured: true,
+          badge: "Computer Vision",
         },
         {
           title: "Prompt Architect",
-          description: "AI-powered web tool that turns a plain-language description into a structured, optimized prompt. Describe what you need, and the AI (Groq) builds the perfect prompt. Multilingual support (PT, EN, ES) with backend API integration.",
-          tags: ["JavaScript", "HTML", "CSS", "Groq AI"],
+          description:
+            "AI web tool that transforms plain-language goals into structured, high-precision prompts using Groq LLMs, featuring multilingual support (PT, EN, ES) and serverless API integration.",
+          tags: ["JavaScript", "HTML", "CSS", "Groq AI", "REST API"],
           github: "https://github.com/lirazn7/projeto-shiva",
           live: "https://projeto-shiva.vercel.app",
           gradient: "from-violet-500/80 to-indigo-900/80",
+          category: "ai",
+          badge: "Generative AI",
         },
         {
-          title: "Lira Burger",
-          description: "Fictional burger restaurant website with an interactive menu, modern design, and animations. Built with HTML, CSS, and Tailwind CSS, exploring responsive layout and user experience. ⚠️ Reminder: this is a fictional project — please don't flood me with orders that won't be delivered!! hahaha",
-          tags: ["HTML", "CSS", "Tailwind CSS", "JavaScript"],
-          github: "https://github.com/lirazn7/projeto-ficticio-hamburgueria",
-          live: "https://lira-burger.netlify.app/",
-          gradient: "from-yellow-500/80 to-amber-900/80",
+          title: "Snack Bar Management System",
+          description:
+            "Complete order and menu management system built in Java, applying domain rules, encapsulation, and object-oriented architecture.",
+          tags: ["Java", "OOP", "Programming Logic"],
+          github: "https://github.com/lirazn7/Sistema-de-Lanchonete",
+          gradient: "from-orange-500/80 to-red-900/80",
+          category: "backend",
+        },
+        {
+          title: "User Registration System",
+          description:
+            "Java user management application applying backend validation rules, structured data handling, and OOP fundamentals.",
+          tags: ["Java", "Backend", "OOP"],
+          github: "https://github.com/lirazn7/cadastro-usuario",
+          gradient: "from-violet-500/80 to-purple-900/80",
+          category: "backend",
+        },
+        {
+          title: "Java Learning Repository",
+          description:
+            "Curated collection of algorithms, data structures, and Object-Oriented Programming exercises in Java.",
+          tags: ["Java", "OOP", "Algorithms"],
+          github: "https://github.com/lirazn7/Repositorio-de-Aprendizagem",
+          gradient: "from-emerald-500/80 to-teal-900/80",
+          category: "backend",
         },
         {
           title: "Beach House Juquehy",
-          description: "Web application to showcase a vacation rental beach house in Juquehy. Displays amenities, photo gallery, and property details, built with TypeScript and React.",
+          description:
+            "Modern web showcase for a vacation rental beach house in Juquehy featuring photo galleries, amenities, and responsive UI built with TypeScript and React.",
           tags: ["TypeScript", "React", "Vite", "Tailwind CSS"],
           github: "https://github.com/lirazn7/Beach-House-Display",
           live: "https://beach-house-display-casa-juquehy.vercel.app/",
           gradient: "from-sky-400/80 to-cyan-900/80",
+          category: "web",
+        },
+        {
+          title: "DressCode — Mobile App Prototype",
+          description:
+            "Mobile codebase in the DressCode ecosystem exploring native navigation flows, social UI components, and mobile UX.",
+          tags: ["React Native", "JavaScript", "Mobile UI"],
+          github: "https://github.com/lirazn7/DressCode---Atualizado",
+          gradient: "from-blue-500/80 to-cyan-900/80",
+          category: "web",
+        },
+        {
+          title: "DressCode — Brand Landing Page",
+          description:
+            "Responsive brand landing page for DressCode featuring a virtual storefront, product feed, and presentation screens crafted with pure HTML5 and CSS3.",
+          tags: ["HTML5", "CSS3", "Web Design", "UI/UX"],
+          github: "https://github.com/lirazn7/LandingPage-DressCode",
+          live: "https://landing-page-dress-code.vercel.app/",
+          gradient: "from-pink-500/80 to-rose-900/80",
+          category: "web",
+        },
+        {
+          title: "Igor's Store",
+          description:
+            "Tech e-commerce showcase with interactive product highlights, smooth visual transitions, and a sleek dark UI in HTML and CSS.",
+          tags: ["HTML", "CSS", "Web Design"],
+          github: "https://github.com/lirazn7/Site-de-Loja-Igor-s-Store",
+          gradient: "from-rose-500/80 to-red-950/80",
+          category: "web",
+        },
+        {
+          title: "Lira Burger",
+          description:
+            "Fictional gourmet burger web experience with an interactive menu, animations, and responsive Tailwind CSS layout.",
+          tags: ["HTML", "Tailwind CSS", "JavaScript"],
+          github: "https://github.com/lirazn7/projeto-ficticio-hamburgueria",
+          live: "https://lira-burger.netlify.app/",
+          gradient: "from-yellow-500/80 to-amber-900/80",
+          category: "web",
         },
       ],
     },
     skills: {
-      title: "Skills",
-      subtitle: "Areas of expertise and technical proficiency.",
+      eyebrow: "Capabilities",
+      title: "Technical Expertise",
+      subtitle: "Solid backend engineering paired with reactive web interfaces, installable PWAs, and applied AI.",
       items: [
         {
-          title: "Java Backend",
+          title: "Backend & APIs",
           description:
-            "APIs and systems with Java, Spring, and backend architecture best practices.",
+            "Building resilient services and RESTful APIs with Java, Spring, Node.js/Express, and real-time bidirectional Socket.IO channels.",
           icon: "Server",
+          highlights: ["Java & Spring", "Node.js & Express", "WebSockets"],
         },
         {
-          title: "Web Front-end",
+          title: "PWAs & Cross-Platform",
           description:
-            "Interfaces with HTML, CSS, and JavaScript for web and academic projects.",
-          icon: "Monitor",
-        },
-        {
-          title: "Mobile",
-          description:
-            "React Native development for cross-platform applications.",
+            "Installable Progressive Web Apps (offline-first, Service Workers) and modern interfaces with React, TypeScript, Expo, and React Native Web.",
           icon: "Smartphone",
+          highlights: ["React & Next.js", "Expo / RN Web", "Service Workers"],
         },
         {
-          title: "Cloud & Data",
+          title: "Cloud & Databases",
           description:
-            "Experience with AWS, Supabase, Firebase, Python, and Git version control.",
-          icon: "Cloud",
+            "Relational and NoSQL data modeling with Turso (LibSQL/SQLite), Supabase, Cloud Firestore, Firebase Auth, AWS, and cloud deployments.",
+          icon: "Database",
+          highlights: ["Turso & SQL", "Firebase & Supabase", "AWS & CI/CD"],
+        },
+        {
+          title: "Applied AI & Automation",
+          description:
+            "Integrating LLMs and Computer Vision (Groq, Gemini, Claude), prompt engineering, workflow automation, and executive analytics.",
+          icon: "Sparkles",
+          highlights: ["LLMs & Vision", "AI Adoption", "Python & Git"],
         },
       ],
     },
     contact: {
-      title: "Let's work together?",
+      eyebrow: "Contact",
+      title: "Let's build something together?",
       description:
-        "I'm open to new opportunities, internships, and backend projects. Send a message or visit my GitHub!",
-      connect: "Connect with me",
-      emailDirect: "Or send an email directly to",
+        "I'm open to new opportunities, internships, and Backend, Full-Stack, or AI projects. Drop a message or connect with me directly!",
+      connect: "Socials & direct channels",
+      emailDirect: "Or email me directly at",
+      copyEmail: "Copy email",
+      emailCopied: "Copied!",
       name: "Name",
       email: "Email",
       message: "Message",
-      namePlaceholder: "Your name",
+      namePlaceholder: "Your full name",
       emailPlaceholder: "you@email.com",
-      messagePlaceholder: "Tell me about your project...",
+      messagePlaceholder: "Tell me about your opportunity, idea, or project...",
       submit: "Send Message",
       submitting: "Sending...",
       success: "Message sent successfully! I'll reply soon.",
       error: "Could not send. Please try again or use the direct email.",
-      errorConfig: "Form temporarily unavailable. Please use the direct email below.",
+      errorConfig: "Form temporarily unavailable. Please use the direct email beside it.",
     },
     footer: {
-      copyright: "© 2026 Igor Lira. Built with Vite and GSAP.",
+      copyright: "© 2026 Igor Lira · Built with React, Tailwind v4, GSAP & Framer Motion.",
+      backToTop: "Back to top",
     },
     developer: {
       name: "Igor Lira",
-      role: "Backend Developer",
+      role: "Backend & Full-Stack Developer",
+      roleBadges: [
+        "Java & Spring Backend",
+        "Real-Time PWAs & WebSockets",
+        "AI Solutions & Integrations",
+        "Node.js, Cloud & Distributed Databases",
+      ],
       tagline:
-        "I build robust solutions with Java and Spring, applying backend best practices and programming logic in academic and personal projects.",
+        "I build resilient software with Java, Spring, and Node.js — bridging clean backend architecture, real-time installable PWAs, and intelligent AI experiences.",
     },
   },
 
   es: {
     meta: {
       description:
-        "Portafolio de Igor Lira — Desarrollador Backend en Java, Spring y tecnologías web.",
+        "Portafolio de Igor Lira — Desarrollador Backend & Full-Stack en Java, Spring, Node.js, PWAs e Inteligencia Artificial.",
     },
     nav: {
       about: "Sobre mí",
@@ -599,35 +769,39 @@ export const translations: Record<Locale, Translation> = {
       projects: "Proyectos",
       skills: "Habilidades",
       contact: "Contacto",
-      contactCta: "Contacto",
+      contactCta: "Hablemos",
     },
     hero: {
       greeting: "Hola, soy",
-      available: "Disponible para nuevos proyectos",
-      ctaPrimary: "Ver Proyectos",
+      available: "Disponible para nuevos proyectos y oportunidades",
+      ctaPrimary: "Explorar Proyectos",
       ctaSecondary: "Contactar",
-      scroll: "Scroll",
+      scroll: "Desliza para explorar",
+      locationLabel: "São Paulo, Brasil",
     },
     about: {
+      eyebrow: "Quién soy",
       title: "Sobre mí",
       description:
-        "Me llamo Igor Nathan Lira, tengo 20 años y soy de la Zona Sur de São Paulo. Terminé la escuela secundaria en Senac Nações Unidas, integrada al curso técnico de Multimedia. Actualmente curso Gestión de la Tecnología de la Información en el Centro Universitário Senac Santo Amaro y realizo la Carrera Desarrollador Backend Java en Alura, donde vengo mejorando mis conocimientos en Java y aplicándolos en proyectos. Después de la graduación, planeo cursar una posgrado en Ingeniería de Software, profundizando en Desarrollo de Software y DevOps.",
-      technologies: "Tecnologías",
+        "Me llamo Igor Nathan Lira, tengo 20 años y soy de la Zona Sur de São Paulo. Completé el bachillerato integrado al técnico en Multimedia en Senac Nações Unidas, curso Gestión de TI en el Centro Universitário Senac Santo Amaro y realizo la Carrera Desarrollador Backend Java en Alura. Trabajo con soluciones de IA corporativa en Grupo QuintoAndar y construyo aplicaciones de punta a punta — desde APIs y bases de datos en la nube hasta PWAs instalables en tiempo real.",
+      technologies: "Stack & Ecosistema Técnico",
       highlights: [
-        { label: "Repositorios", value: "12+" },
-        { label: "Formación", value: "Alura" },
-        { label: "Graduación", value: "Senac" },
+        { label: "Repositorios", value: "15+" },
+        { label: "Apps & PWAs Live", value: "7+" },
+        { label: "Ruta Java", value: "Alura" },
+        { label: "Grado TI", value: "Senac" },
       ],
     },
     experience: {
-      title: "Experiencia",
-      subtitle: "Mi trayectoria profesional y formación académica.",
-      work: "Profesional",
-      education: "Formación",
+      eyebrow: "Trayectoria",
+      title: "Experiencia y Formación",
+      subtitle: "Evolución profesional, adopción de IA empresarial y formación académica en software y TI.",
+      work: "Experiencia Profesional",
+      education: "Formación Académica",
       current: "Actual",
       inProgress: "En curso",
       linkedinCta: "Ver perfil en LinkedIn",
-      linkedinFull: "Ver perfil completo en LinkedIn",
+      linkedinFull: "Ver trayectoria completa en LinkedIn",
       timeline: [
         {
           type: "work",
@@ -636,7 +810,7 @@ export const translations: Record<Locale, Translation> = {
           period: "mar 2026 — Actualidad",
           location: "São Paulo, Brasil · Remoto",
           description:
-            "Apoyo al Program Manager en la experimentación de herramientas de IA y adopción de soluciones internas para mejorar la productividad. Creación de un proyecto para automatizar el flujo de envío de PoCs internos. Colaboración con equipos de RPA, People Insights, Cybersecurity e ingeniería. Gestión de hojas de gastos, análisis de adopción de IA y pruebas con Gemini Enterprise y Claude Cowork. Liderazgo de investigación con focus group y desarrollo de dashboard interactivo para el equipo ejecutivo.",
+            "Apoyo al Program Manager en la experimentación de herramientas de IA y adopción de soluciones internas para elevar la productividad. Creación de un proyecto para automatizar el flujo de envío de PoCs internos. Colaboración con equipos de RPA, People Insights, Cybersecurity e ingeniería. Análisis de adopción de IA, pruebas con Gemini Enterprise y Claude Cowork, liderazgo de focus groups y creación de dashboard ejecutivo.",
           current: true,
         },
         {
@@ -646,7 +820,7 @@ export const translations: Record<Locale, Translation> = {
           period: "feb 2025 — feb 2026 · 1 año 1 mes",
           location: "São Paulo, Brasil · Presencial",
           description:
-            "Responsable de las operaciones de e-commerce, gestionando todo el ciclo de fulfillment de pedidos online: recepción y auditoría de solicitudes, separación, entrada de datos, gestión de inventario, embalaje y logística de envío hasta el despacho.",
+            "Responsable de operaciones de e-commerce, gestionando todo el ciclo de fulfillment de pedidos online: recepción y auditoría, separación, registro en sistema, control de inventario, embalaje y logística de despacho.",
           current: false,
         },
         {
@@ -656,7 +830,7 @@ export const translations: Record<Locale, Translation> = {
           period: "nov 2022 — nov 2024 · 2 años 1 mes",
           location: "São Paulo, Brasil · Presencial",
           description:
-            "Atención al cliente y gestión operacional en un entorno de alto tráfico. Asistencia a pasajeros con discapacidad, orientación a usuarios, coordinación de filas, cierre de taquillas, monitoreo de torniquetes y organización del flujo en las plataformas.",
+            "Atención al público y gestión operativa en entorno de alto flujo. Asistencia a pasajeros con discapacidad, orientación, coordinación de filas, cierre de taquillas y organización en plataformas.",
           current: false,
         },
         {
@@ -665,7 +839,7 @@ export const translations: Record<Locale, Translation> = {
           organization: "Centro Universitário Senac Santo Amaro",
           period: "En curso",
           description:
-            "Graduación en Gestión de TI con enfoque en desarrollo de software, gestión de proyectos e infraestructura tecnológica.",
+            "Grado en Gestión de TI con enfoque en desarrollo de software, arquitectura de sistemas, gestión de proyectos e infraestructura tecnológica.",
           current: true,
         },
         {
@@ -674,7 +848,7 @@ export const translations: Record<Locale, Translation> = {
           organization: "Alura",
           period: "En curso",
           description:
-            "Formación en Java, Spring Framework, APIs REST y buenas prácticas de desarrollo backend.",
+            "Formación intensiva en Java, Spring Framework, APIs REST, diseño orientado a objetos y buenas prácticas de ingeniería backend.",
           current: true,
         },
         {
@@ -683,154 +857,221 @@ export const translations: Record<Locale, Translation> = {
           organization: "Senac Nações Unidas",
           period: "Completado",
           description:
-            "Formación técnica en multimedia integrada al bachillerato, con enfoque en comunicación visual, herramientas digitales y producción creativa.",
+            "Formación técnica en multimedia integrada al bachillerato, uniendo comunicación visual, diseño de interfaces y producción digital.",
           current: false,
         },
       ],
     },
     projects: {
-      title: "Proyectos",
-      subtitle: "Una selección de trabajos que he desarrollado — del concepto al deploy.",
+      eyebrow: "Portafolio Seleccionado",
+      title: "Proyectos Destacados",
+      subtitle: "Aplicaciones reales construidas desde el concepto hasta el deploy en la nube — PWAs, IA, Backend y Web.",
+      filters: {
+        all: "Todos",
+        pwa: "PWAs & Tiempo Real",
+        ai: "IA & Full-Stack",
+        backend: "Java & Backend",
+        web: "Web & UI",
+      },
+      liveLabel: "Abrir App",
+      codeLabel: "Código",
+      featuredLabel: "Destacado",
       items: [
+        {
+          title: "AprendeJunto — Microtutoría & Red de Estudios (PWA)",
+          description:
+            "Plataforma EdTech PWA instalable de aprendizaje colaborativo entre pares. Incluye salas de estudio en vivo de 15 minutos vía WebSockets (Socket.IO), economía virtual de monedas con transacciones ACID en Turso Cloud (LibSQL/SQLite), Red de Estudios para buscar y guardar compañeros/tutores, chat directo 1:1 en tiempo real y soporte offline con Service Worker.",
+          tags: ["Node.js", "Express", "Socket.IO", "Turso (SQLite)", "PWA", "WebSockets"],
+          github: "https://github.com/lirazn7/app-aprende-junto",
+          live: "https://aprende-junto.onrender.com",
+          gradient: "from-indigo-600/90 via-blue-700/85 to-slate-950/95",
+          category: "pwa",
+          featured: true,
+          badge: "PWA · Tiempo Real",
+        },
+        {
+          title: "DressCode — Red Social Fashion & AI Stylist (PWA)",
+          description:
+            "Red social de moda instalable (PWA) creada con Expo y React Native Web. Reúne vitrina interactiva de outfits, armario virtual personal, asistente Personal Stylist con IA, login híbrido con @username, correo o Google OAuth, búsqueda de perfiles, ajustes avanzados y compresión client-side de imágenes en Cloud Firestore.",
+          tags: ["React Native Web", "Expo PWA", "Firebase Auth", "Cloud Firestore", "AI Stylist"],
+          github: "https://github.com/lirazn7/dresscode-pwa",
+          live: "https://dresscode-pwa.onrender.com",
+          gradient: "from-fuchsia-600/85 via-violet-800/85 to-zinc-950/95",
+          category: "pwa",
+          featured: true,
+          badge: "PWA Social + IA",
+        },
         {
           title: "Asistente Financiero IA",
           description:
-            "Aplicación mobile-first para gestión automatizada de gastos. Utiliza Visión Computacional (Llama 4 Vision) para leer recibos, extrayendo valores y categorizando gastos. Cuenta con un dashboard analítico, base de datos asíncrona y sistema de seguridad de acceso privado.",
+            "Aplicación mobile-first para gestión automatizada de gastos. Utiliza Visión Computacional (Llama 4 Vision vía Groq) para leer recibos, extraer valores y categorizar gastos con dashboard analítico y base de datos en Supabase.",
           tags: ["Next.js", "Tailwind CSS", "Supabase", "Groq AI", "Chart.js"],
           github: "https://github.com/lirazn7/app-financas",
           gradient: "from-emerald-500/80 to-green-900/80",
           live: "https://app-financas-opal-psi.vercel.app",
-        },
-        {
-          title: "Sistema de Lanchonete",
-          description:
-            "Sistema completo de gestión de lanchonete desarrollado en Java, con lógica de negocio y estructura orientada a objetos.",
-          tags: ["Java", "POO", "Lógica de Programación"],
-          github: "https://github.com/lirazn7/Sistema-de-Lanchonete",
-          gradient: "from-orange-500/80 to-red-900/80",
-        },
-        {
-          title: "Registro de Usuario",
-          description:
-            "Aplicación de registro de usuarios en Java, aplicando conceptos de backend y manejo de datos.",
-          tags: ["Java", "Backend"],
-          github: "https://github.com/lirazn7/cadastro-usuario",
-          gradient: "from-violet-500/80 to-purple-900/80",
-        },
-        {
-          title: "DressCode",
-          description:
-            "Proyecto web en JavaScript enfocado en interfaz y experiencia de usuario.",
-          tags: ["JavaScript", "Web"],
-          github: "https://github.com/lirazn7/DressCode---Atualizado",
-          gradient: "from-blue-500/80 to-cyan-900/80",
-        },
-        {
-          title: "Repositorio de Aprendizaje",
-          description:
-            "Repositorio con ejercicios de Lógica de Programación y POO en Java para consolidar aprendizajes.",
-          tags: ["Java", "POO", "Algoritmos"],
-          github: "https://github.com/lirazn7/Repositorio-de-Aprendizagem",
-          gradient: "from-emerald-500/80 to-teal-900/80",
-        },
-        {
-          title: "Igor's Store",
-          description:
-            "Sitio de tienda virtual con diseño y estilización en CSS, demostrando habilidades en front-end.",
-          tags: ["HTML", "CSS", "Web Design"],
-          github: "https://github.com/lirazn7/Site-de-Loja-Igor-s-Store",
-          gradient: "from-pink-500/80 to-rose-900/80",
-        },
-        {
-          title: "DressCode - Landing Page",
-          description: "Landing page desarrollada para la marca de moda DressCode. Cuenta con una interfaz completa con vitrina virtual, feed de productos, perfil de usuario y pantallas de login, construida con HTML5 y CSS3 puros con enfoque en diseño responsivo.",
-          tags: ["HTML5", "CSS3", "Web Design", "UI/UX"],
-          github: "https://github.com/lirazn7/LandingPage-DressCode",
-          live: "https://landing-page-dress-code.vercel.app/",
-          gradient: "from-pink-500/80 to-rose-900/80",
+          category: "ai",
+          featured: true,
+          badge: "Visión Computacional",
         },
         {
           title: "Prompt Architect",
-          description: "Herramienta web de IA que transforma una descripción en lenguaje natural en un prompt estructurado y optimizado. El usuario describe lo que necesita y la IA (Groq) construye el prompt perfecto. Soporte multilingüe (PT, EN, ES) con integración backend vía API.",
-          tags: ["JavaScript", "HTML", "CSS", "Groq AI"],
+          description:
+            "Herramienta web de IA que convierte descripciones en lenguaje natural en prompts estructurados y optimizados con Groq AI y soporte multilingüe (PT, EN, ES).",
+          tags: ["JavaScript", "HTML", "CSS", "Groq AI", "REST API"],
           github: "https://github.com/lirazn7/projeto-shiva",
           live: "https://projeto-shiva.vercel.app",
           gradient: "from-violet-500/80 to-indigo-900/80",
+          category: "ai",
+          badge: "IA Generativa",
         },
         {
-          title: "Lira Burger",
-          description: "Sitio web ficticio de hamburguería con menú interactivo, diseño moderno y animaciones. Desarrollado con HTML, CSS y Tailwind CSS, explorando diseño responsivo y experiencia de usuario. ⚠️ Recordatorio: es un proyecto ficticio, ¡¡no me llenen de mensajes con pedidos que no serán entregados!! jajaja",
-          tags: ["HTML", "CSS", "Tailwind CSS", "JavaScript"],
-          github: "https://github.com/lirazn7/projeto-ficticio-hamburgueria",
-          live: "https://lira-burger.netlify.app/",
-          gradient: "from-yellow-500/80 to-amber-900/80",
+          title: "Sistema de Cafetería",
+          description:
+            "Sistema completo de gestión de pedidos y menú desarrollado en Java con lógica de negocio y estructura orientada a objetos.",
+          tags: ["Java", "POO", "Lógica de Programación"],
+          github: "https://github.com/lirazn7/Sistema-de-Lanchonete",
+          gradient: "from-orange-500/80 to-red-900/80",
+          category: "backend",
+        },
+        {
+          title: "Registro de Usuarios",
+          description:
+            "Aplicación de gestión de usuarios en Java aplicando validaciones backend y manipulación estructurada de datos.",
+          tags: ["Java", "Backend", "POO"],
+          github: "https://github.com/lirazn7/cadastro-usuario",
+          gradient: "from-violet-500/80 to-purple-900/80",
+          category: "backend",
+        },
+        {
+          title: "Repositorio de Aprendizaje Java",
+          description:
+            "Colección de algoritmos, estructuras de datos y ejercicios de Programación Orientada a Objetos en Java.",
+          tags: ["Java", "POO", "Algoritmos"],
+          github: "https://github.com/lirazn7/Repositorio-de-Aprendizagem",
+          gradient: "from-emerald-500/80 to-teal-900/80",
+          category: "backend",
         },
         {
           title: "Beach House Juquehy",
-          description: "Aplicación web para mostrar una casa de alquiler de temporada en la playa de Juquehy. Presenta comodidades, galería de fotos e información de la propiedad, desarrollada con TypeScript y React.",
+          description:
+            "Aplicación web moderna para exhibir una casa de alquiler vacacional en la playa de Juquehy con galería interactiva y diseño responsivo en TypeScript y React.",
           tags: ["TypeScript", "React", "Vite", "Tailwind CSS"],
           github: "https://github.com/lirazn7/Beach-House-Display",
           live: "https://beach-house-display-casa-juquehy.vercel.app/",
           gradient: "from-sky-400/80 to-cyan-900/80",
+          category: "web",
+        },
+        {
+          title: "DressCode — Prototipo Mobile",
+          description:
+            "Base móvil del ecosistema DressCode enfocada en navegación nativa de moda, componentes sociales y experiencia de usuario.",
+          tags: ["React Native", "JavaScript", "Mobile UI"],
+          github: "https://github.com/lirazn7/DressCode---Atualizado",
+          gradient: "from-blue-500/80 to-cyan-900/80",
+          category: "web",
+        },
+        {
+          title: "DressCode — Landing Page",
+          description:
+            "Landing page para la marca DressCode con vitrina virtual, feed de productos y pantallas responsivas en HTML5 y CSS3 puros.",
+          tags: ["HTML5", "CSS3", "Web Design", "UI/UX"],
+          github: "https://github.com/lirazn7/LandingPage-DressCode",
+          live: "https://landing-page-dress-code.vercel.app/",
+          gradient: "from-pink-500/80 to-rose-900/80",
+          category: "web",
+        },
+        {
+          title: "Igor's Store",
+          description:
+            "Vitrina de e-commerce tecnológico con presentación interactiva de productos y diseño oscuro en HTML y CSS.",
+          tags: ["HTML", "CSS", "Web Design"],
+          github: "https://github.com/lirazn7/Site-de-Loja-Igor-s-Store",
+          gradient: "from-rose-500/80 to-red-950/80",
+          category: "web",
+        },
+        {
+          title: "Lira Burger",
+          description:
+            "Sitio web gastronómico ficticio con menú interactivo, animaciones modernas y diseño responsivo con Tailwind CSS.",
+          tags: ["HTML", "Tailwind CSS", "JavaScript"],
+          github: "https://github.com/lirazn7/projeto-ficticio-hamburgueria",
+          live: "https://lira-burger.netlify.app/",
+          gradient: "from-yellow-500/80 to-amber-900/80",
+          category: "web",
         },
       ],
     },
     skills: {
-      title: "Habilidades",
-      subtitle: "Áreas de especialización y dominio técnico.",
+      eyebrow: "Competencias",
+      title: "Dominio Técnico",
+      subtitle: "Ingeniería backend sólida combinada con interfaces reactivas, PWAs instalables e IA aplicada.",
       items: [
         {
-          title: "Backend Java",
+          title: "Backend & APIs",
           description:
-            "APIs y sistemas con Java, Spring y buenas prácticas de arquitectura backend.",
+            "Desarrollo de servicios y APIs RESTful con Java, Spring, Node.js/Express y comunicación en tiempo real con Socket.IO.",
           icon: "Server",
+          highlights: ["Java & Spring", "Node.js & Express", "WebSockets"],
         },
         {
-          title: "Front-end Web",
+          title: "PWAs & Multiplataforma",
           description:
-            "Interfaces con HTML, CSS y JavaScript para proyectos web y académicos.",
-          icon: "Monitor",
-        },
-        {
-          title: "Mobile",
-          description:
-            "Desarrollo con React Native para aplicaciones multiplataforma.",
+            "Aplicaciones web progresivas instalables (offline-first, Service Workers) e interfaces con React, TypeScript, Expo y React Native Web.",
           icon: "Smartphone",
+          highlights: ["React & Next.js", "Expo / RN Web", "Service Workers"],
         },
         {
-          title: "Cloud & Datos",
+          title: "Datos & Cloud",
           description:
-            "Experiencia con AWS, Supabase, Firebase, Python y control de versiones con Git.",
-          icon: "Cloud",
+            "Modelado SQL y NoSQL con Turso (LibSQL/SQLite), Supabase, Cloud Firestore, Firebase Auth, AWS y despliegues continuos.",
+          icon: "Database",
+          highlights: ["Turso & SQL", "Firebase & Supabase", "AWS & CI/CD"],
+        },
+        {
+          title: "IA Aplicada & Automatización",
+          description:
+            "Integración de LLMs y Visión Computacional (Groq, Gemini, Claude), ingeniería de prompts, automatización y dashboards ejecutivos.",
+          icon: "Sparkles",
+          highlights: ["LLMs & Vision", "AI Adoption", "Python & Git"],
         },
       ],
     },
     contact: {
-      title: "¿Trabajamos juntos?",
+      eyebrow: "Contacto",
+      title: "¿Construimos algo juntos?",
       description:
-        "Estoy abierto a nuevas oportunidades, pasantías y proyectos de backend. ¡Envía un mensaje o visita mi GitHub!",
-      connect: "Conéctate conmigo",
-      emailDirect: "O envía un email directamente a",
+        "Estoy abierto a nuevas oportunidades, pasantías y proyectos desafiantes en Backend, Full-Stack e IA. ¡Envía un mensaje o conéctate por mis redes!",
+      connect: "Redes y canales directos",
+      emailDirect: "O envíame un correo directo a",
+      copyEmail: "Copiar correo",
+      emailCopied: "¡Copiado!",
       name: "Nombre",
       email: "Email",
       message: "Mensaje",
-      namePlaceholder: "Tu nombre",
+      namePlaceholder: "Tu nombre completo",
       emailPlaceholder: "tu@email.com",
-      messagePlaceholder: "Cuéntame sobre tu proyecto...",
+      messagePlaceholder: "Cuéntame sobre la oportunidad, idea o proyecto...",
       submit: "Enviar Mensaje",
       submitting: "Enviando...",
       success: "¡Mensaje enviado con éxito! Responderé pronto.",
-      error: "No se pudo enviar. Intenta de nuevo o usa el email directo.",
-      errorConfig: "Formulario temporalmente no disponible. Usa el email directo abajo.",
+      error: "No se pudo enviar. Inténtalo de nuevo o usa el correo directo.",
+      errorConfig: "Formulario temporalmente no disponible. Usa el correo directo al lado.",
     },
     footer: {
-      copyright: "© 2026 Igor Lira. Hecho con Vite y GSAP.",
+      copyright: "© 2026 Igor Lira · Creado con React, Tailwind v4, GSAP y Framer Motion.",
+      backToTop: "Volver arriba",
     },
     developer: {
       name: "Igor Lira",
-      role: "Desarrollador Backend",
+      role: "Desarrollador Backend & Full-Stack",
+      roleBadges: [
+        "Backend Java & Spring",
+        "PWAs & WebSockets en Tiempo Real",
+        "Soluciones e Integraciones con IA",
+        "Node.js, Cloud & Bases Distribuidas",
+      ],
       tagline:
-        "Construyo soluciones robustas con Java y Spring, aplicando buenas prácticas de backend y lógica de programación en proyectos académicos y personales.",
+        "Construyo software robusto con Java, Spring y Node.js — conectando arquitecturas backend confiables, PWAs instalables en tiempo real y experiencias inteligentes con IA.",
     },
   },
 };

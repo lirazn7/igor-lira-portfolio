@@ -1,61 +1,58 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { motion, useSpring, useMotionValue } from "framer-motion";
+import { useEffect, useState } from "react";
+import { motion, useSpring, useMotionValue, useReducedMotion } from "framer-motion";
 
 export function MouseTrail() {
   const [mounted, setMounted] = useState(false);
   const [isTouchDevice, setIsTouchDevice] = useState(false);
-  
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
+  const prefersReduced = useReducedMotion();
 
-  const springConfig = { damping: 25, stiffness: 200 };
+  const mouseX = useMotionValue(-300);
+  const mouseY = useMotionValue(-300);
+
+  const springConfig = { damping: 28, stiffness: 180, mass: 0.5 };
   const trailX = useSpring(mouseX, springConfig);
   const trailY = useSpring(mouseY, springConfig);
 
   useEffect(() => {
-    setTimeout(() => {
-      setMounted(true);
-      const touchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-      setIsTouchDevice(touchDevice);
-    }, 0);
-    
+    setMounted(true);
+    const touchDevice = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+    setIsTouchDevice(touchDevice);
+
     const handleMouseMove = (e: MouseEvent) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, [mouseX, mouseY]);
 
-  if (!mounted || isTouchDevice) return null;
+  if (!mounted || isTouchDevice || prefersReduced) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden">
-      {/* Primary Glow */}
+    <div className="pointer-events-none fixed inset-0 z-40 overflow-hidden">
       <motion.div
-        className="absolute h-64 w-64 rounded-full bg-primary/20 blur-[100px]"
+        className="absolute h-80 w-80 rounded-full bg-primary/12 dark:bg-primary/15 blur-[110px]"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         style={{
           x: trailX,
           y: trailY,
-          left: -128,
-          top: -128,
+          left: -160,
+          top: -160,
         }}
       />
-      {/* Sharp Center Light */}
       <motion.div
-        className="absolute h-4 w-4 rounded-full bg-primary/40 blur-sm"
+        className="absolute h-3 w-3 rounded-full bg-primary/35 blur-[2px]"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         style={{
           x: mouseX,
           y: mouseY,
-          left: -8,
-          top: -8,
+          left: -6,
+          top: -6,
         }}
       />
     </div>
